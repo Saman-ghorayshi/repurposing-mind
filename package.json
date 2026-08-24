@@ -1,0 +1,16 @@
+{
+  "name": "repurposing-mind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "persistent Minds agent that repurposes one youtube upload into platform-native drafts",
+  "scripts": {
+    "status": "node scripts/status.mjs"
+  },
+  "dependencies": {
+    "@animocabrands/minds-client-lib": "^0.1.2"
+  },
+  "devDependencies": {
+    "undici": "^8.10.0"
+  }
+}
