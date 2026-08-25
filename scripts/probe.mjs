@@ -33,10 +33,9 @@ console.log("sending ping...");
 await client.sendMessage({ alias, messageText: "Reply with exactly: PONG" });
 
 console.log("waiting for reply (max 90s)...");
-try {
-  const { reply, timedOut } = await client.waitForReply({ alias, timeoutMs: 90000 });
-  if (timedOut) { console.log("TIMED OUT — no reply in 90s"); process.exit(2); }
-  console.log("REPLY:", JSON.stringify(reply).slice(0, 400));
-} finally {
-  try { await fetchImpl; } catch {}
+const { reply, timedOut } = await client.waitForReply({ alias, timeoutMs: 90000 });
+if (timedOut) {
+  console.log("TIMED OUT - no reply in 90s");
+  process.exit(2);
 }
+console.log("REPLY:", JSON.stringify(reply).slice(0, 400));

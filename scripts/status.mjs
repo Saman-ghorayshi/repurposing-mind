@@ -38,7 +38,11 @@ if (!minds.length) {
 }
 
 for (const m of minds) {
-  const d = await client.getMind(m.mindId);
+  const d = await client.getMind(m.mindId).catch(() => null);
+  if (!d) {
+    console.log(`mind      ${m.name ?? "?"} (${m.mindId}) — details unavailable right now`);
+    continue;
+  }
   const bal = await client.getCognitionBalance(m.mindId).catch(() => null);
   console.log("──────────────────────────────────");
   console.log(`mind      ${d.name ?? m.name} (${m.mindId})`);
