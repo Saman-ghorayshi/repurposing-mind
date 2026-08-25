@@ -5,7 +5,8 @@
   "type": "module",
   "description": "persistent Minds agent that repurposes one youtube upload into platform-native drafts",
   "scripts": {
-    "status": "node scripts/status.mjs"
+    "status": "node scripts/status.mjs",
+    "test": "node scripts/test.mjs"
   },
   "dependencies": {
     "@animocabrands/minds-client-lib": "^0.1.2"
