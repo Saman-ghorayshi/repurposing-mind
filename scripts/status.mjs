@@ -49,4 +49,4 @@ for (const m of minds) {
 }
 
 console.log("──────────────────────────────────");
-console.log("agent persistent · autonomous · always-on");
+console.log("all good · it runs on its own");
