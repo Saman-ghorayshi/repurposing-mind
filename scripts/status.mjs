@@ -30,7 +30,11 @@ if (!key) {
 }
 
 const client = createMindsClient({ builderApiKey: key, fetchImpl });
-const minds = await client.listMinds();
+// any api failure (bad key, outage, proxy down): one clean line, exit 1
+const minds = await client.listMinds().catch((e) => {
+  console.error("api error:", e.message ?? e);
+  process.exit(1);
+});
 
 if (!minds.length) {
   console.log("no Minds on this account yet");
