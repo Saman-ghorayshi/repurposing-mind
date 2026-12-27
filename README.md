@@ -1,6 +1,13 @@
 # Repurposing Mind
 
-One YouTube upload becomes a week of content. Automatically.
+<p align="left">
+  <img alt="Platform" src="https://img.shields.io/badge/Minds-Animoca%20Brands-2b6cb0">
+  <img alt="Input" src="https://img.shields.io/badge/input-YouTube%20RSS-cc0000">
+  <img alt="Approval" src="https://img.shields.io/badge/loop-Telegram%20Human--in--the--Loop-2ea44f">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-8b949e"></a>
+</p>
+
+One YouTube upload becomes a week of content — automatically.
 
 Repurposing Mind is an agent built on [Minds by Animoca Brands](https://hellominds.ai).
 It watches a youtube channel, and when a new video drops it drafts an X thread,
@@ -18,14 +25,13 @@ is for.
 
 ## How it works
 
-```
-youtube rss ──▶ channel watcher skill ──▶ draft pack skill
-                     │                        │
-                     ▼                        ▼
-              posting ledger (memory)   telegram approval loop
-                                              │
-                                              ▼
-                                    approved copy-paste blocks
+```mermaid
+flowchart LR
+    YT["YouTube RSS"] --> CW["Channel Watcher Skill"]
+    CW --> MEM[("Posting Ledger<br/>(Memory)")]
+    CW --> DP["Draft Pack Skill<br/>X Thread · Newsletter · Clip Captions"]
+    DP --> TG["Telegram Approval Loop<br/>Approve / Edit / Skip"]
+    TG --> OUT["Copy-Paste Blocks"]
 ```
 
 - **Memory** — voice profile + posting ledger persist across sessions; drafts never repeat angles
